@@ -1,0 +1,6 @@
+from actions.action_search_trains import ActionSearchTrains
+from actions.action_select_train import ActionSelectTrain
+from actions.action_confirm_booking import ActionConfirmBooking
+from actions.validate_lost_train_id import ValidateLostTrainId
+from actions.action_submit_lost_item import ActionSubmitLostItem
+from actions.action_validate_cities import ActionValidateCities

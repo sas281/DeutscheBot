@@ -1,0 +1,18 @@
+test_cases:
+- test_case: direct_route_berlin_munich
+  steps:
+  - user: "I want a direct train from Berlin to Munich on 2027-1-4, leaving no earlier than 8am and arriving no later than 10pm."
+    assertions:
+    - slot_was_set:
+      - {name: origin, value: Berlin}
+      - {name: destination, value: Munich}
+      - {name: travel_date, value: 2027-1-4}
+      - {name: earliest_departure, value: 8am}
+      - {name: latest_arrival, value: 10pm}
+  - user: "yes"
+    assertions:
+    - bot_uttered:
+        utter_name: utter_searching
+    - bot_uttered:
+        utter_name: utter_searching
+

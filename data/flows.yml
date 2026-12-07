@@ -1,0 +1,184 @@
+
+flows:
+  pattern_search:
+    description: handle a knowledge based question or request
+    name: pattern_search
+    steps:
+      - action: action_trigger_search
+      
+  search_trains:
+    description: |
+      Search the simulated train database and allow the user to
+      select and simulate booking a journey.
+
+      Collect origin, destination, travel date, earliest departure,
+      latest arrival, and maximum connections. Ask the user to
+      confirm the search. Display matching trains, let the user
+      choose a journey ID, and ask for booking confirmation.
+
+    steps:
+      - action: utter_welcome
+
+      - id: start_point
+        collect: origin
+        description: "The German city where the journey starts."
+        utter: utter_ask_origin
+
+      - collect: destination
+        description: "The German city where the journey ends."
+        utter: utter_ask_destination
+
+      - action: action_validate_cities
+        next:
+          - if: slots.city_validation_error
+            then: invalid_cities
+          - else: confirm_cities
+
+      - id: invalid_cities
+        action: utter_invalid_cities
+        next: restart_cities
+
+      - id: confirm_cities
+        collect: cities_confirmed
+        description: >
+          Whether the user confirms that the origin and
+          destination cities are correct.
+        utter: utter_ask_cities_confirmed
+        next:
+          - if: slots.cities_confirmed
+            then: travel_date
+          - else: restart_cities
+
+      - id: restart_cities
+        set_slots:
+          - origin: null
+          - destination: null
+          - cities_confirmed: null
+          - city_validation_error: null
+        next: start_point
+
+      - id: travel_date
+        collect: travel_date
+        description: "The requested travel date."
+        utter: utter_ask_travel_date
+
+      - collect: earliest_departure
+        description: "The earliest permitted departure time."
+        utter: utter_ask_earliest_departure
+
+      - collect: latest_arrival
+        description: "The latest permitted arrival time."
+        utter: utter_ask_latest_arrival
+
+      - collect: max_connections
+        description: "The maximum number of connections allowed."
+        utter: utter_ask_max_connections
+
+      - collect: confirmed
+        description: "Whether the user confirms the search preferences."
+        utter: utter_ask_confirmed
+        next:
+          - if: slots.confirmed
+            then:
+              - set_slots:
+                  - search_error: null
+                  - has_matching_trains: null
+                  - matching_train_ids: null
+              - action: utter_searching
+              - action: action_search_trains
+                next:
+                  - if: slots.search_error
+                    then: search_error
+                  - if: slots.has_matching_trains
+                    then: select_train
+                  - else: no_trains
+          - else: reset_search
+
+      - id: search_error
+        action: utter_search_error
+        next: reset_search
+
+      - id: no_trains
+        action: utter_no_trains_found
+        next: reset_search
+
+      - id: select_train
+        collect: selected_train_id
+        description: |
+          The ID of a journey returned by the most recent search.
+          The user must select one of the available journey IDs.
+        utter: utter_ask_selected_train_id
+
+      - action: action_select_train
+        next:
+          - if: slots.selection_valid
+            then: confirm_booking
+          - else: select_train
+
+      - id: confirm_booking
+        collect: booking_confirmed
+        description: "Whether the user confirms the simulated booking."
+        utter: utter_ask_booking_confirmed
+        next:
+          - if: slots.booking_confirmed
+            then:
+              - action: action_confirm_booking
+                next: reset
+          - else:
+              - action: utter_booking_cancelled
+              - set_slots:
+                  - selected_train_id: null
+                  - selection_valid: null
+                  - booking_confirmed: null
+                next: select_train
+
+      - id: reset_search
+        set_slots:
+          - origin: null
+          - destination: null
+          - travel_date: null
+          - earliest_departure: null
+          - latest_arrival: null
+          - max_connections: null
+          - confirmed: null
+          - has_matching_trains: null
+          - matching_train_ids: null
+          - selected_train_id: null
+          - selection_valid: null
+          - booking_confirmed: null
+          - search_error: null
+        next: start_point
+
+      - id: reset
+        set_slots:
+          - origin: null
+          - destination: null
+          - travel_date: null
+          - earliest_departure: null
+          - latest_arrival: null
+          - max_connections: null
+          - confirmed: null
+          - has_matching_trains: null
+          - matching_train_ids: null
+          - selected_train_id: null
+          - selection_valid: null
+          - booking_confirmed: null
+          - search_error: null
+        next: start_point
+
+  lost_item_flow:
+    description: >
+      Handle requests from users who have lost an item on a
+      Deutsche Bahn train. Ask for their journey ID, validate
+      the ID against the SQLite train database, retrieve all
+      journey information, ask what item was lost, and submit
+      a lost-property request.
+
+    steps:
+
+      - collect: lost_train_id
+        ask_before_filling: true
+
+      - collect: lost_item
+
+      - action: action_submit_lost_item

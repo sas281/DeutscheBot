@@ -1,0 +1,207 @@
+
+version: "3.1"
+
+slots:
+  origin:
+    type: text
+    mappings:
+      - type: from_llm
+
+  destination:
+    type: text
+    mappings:
+      - type: from_llm
+  
+  cities_confirmed:
+    type: bool
+    mappings:
+      - type: from_llm
+
+  city_validation_error:
+    type: text
+    mappings:
+      - type: custom
+
+  travel_date:
+    type: text
+    mappings:
+      - type: from_llm
+
+  earliest_departure:
+    type: text
+    mappings:
+      - type: from_llm
+
+  latest_arrival:
+    type: text
+    mappings:
+      - type: from_llm
+
+  max_connections:
+    type: text
+    mappings:
+      - type: from_llm
+
+  confirmed:
+    type: bool
+    mappings:
+      - type: from_llm
+
+  has_matching_trains:
+    type: bool
+    mappings:
+      - type: custom
+
+  matching_train_ids:
+    type: text
+    mappings:
+      - type: custom
+
+  selected_train_id:
+    type: text
+    mappings:
+      - type: from_llm
+
+  selection_valid:
+    type: bool
+    mappings:
+      - type: custom
+
+  booking_confirmed:
+    type: bool
+    mappings:
+      - type: from_llm
+
+  search_error:
+    type: text
+    mappings:
+      - type: custom
+  
+  lost_train_id:
+    type: text
+    mappings:
+      - type: from_llm
+
+  lost_item:
+    type: text
+    mappings:
+      - type: from_llm
+
+  lost_train_valid:
+    type: bool
+    mappings:
+      - type: custom
+
+  lost_journey_details:
+    type: text
+    mappings:
+      - type: custom
+
+  lost_item_request_submitted:
+    type: bool
+    mappings:
+      - type: custom
+
+responses:
+  utter_welcome:
+    - text: "Willkommen! I'm DeutscheBot, your cheerful train-search assistant!"
+
+  utter_ask_origin:
+    - text: "What is your origin city? Choose Berlin, Hamburg, Munich, Frankfurt, or Cologne."
+
+  utter_ask_destination:
+    - text: "What is your destination city? Choose Berlin, Hamburg, Munich, Frankfurt, or Cologne."
+
+  utter_ask_travel_date:
+    - text: "On which date would you like to travel? You can say tomorrow, 2026-11-02, or 02.11.2026."
+
+  utter_ask_earliest_departure:
+    - text: "What is the earliest departure time? For example, 08:00 or 8am."
+
+  utter_ask_latest_arrival:
+    - text: "What is the latest arrival time? For example, 17:00 or 5pm."
+
+  utter_ask_max_connections:
+    - text: "What is the maximum number of connections? Choose 0 for a direct train, or 1, 2, or 3."
+
+  utter_ask_confirmed:
+    - text: "Please confirm your search: from {origin} to {destination} on {travel_date}, departing no earlier than {earliest_departure} and arriving no later than {latest_arrival}, with at most {max_connections} connections. Is this correct?"
+  
+  utter_searching:
+    - text: "Choo choo! I'm searching my simulated Deutsche Bahn database..."
+
+  utter_no_trains_found:
+    - text: "No trains found matching your journey preferences. Let's try another search."
+
+  utter_search_error:
+    - text: "I couldn't complete the search: {search_error} Let's try again with corrected details."
+
+  utter_ask_selected_train_id:
+    - text: "Which train would you like to choose? Enter the journey ID displayed in the results."
+
+  utter_ask_booking_confirmed:
+    - text: "Would you like to confirm this simulated booking? Please answer yes or no."
+
+  utter_booking_confirmed:
+    - text: "Booking confirmed! Your simulated train booking is confirmed. No booking has been saved."
+
+  utter_booking_cancelled:
+    - text: "No problem! Let's choose another train."
+  
+  utter_ask_lost_train_id:
+    - text: >
+        I'm sorry to hear that you've lost something!
+        Could you please provide your journey ID?
+        You can find it in your booking confirmation.
+
+  utter_ask_lost_item:
+    - text: >
+        Thank you! What item did you lose?
+        Please describe it in as much detail as possible,
+        including its colour, brand, size, or other identifying features.
+
+  utter_invalid_lost_train_id:
+    - text: >
+        Unfortunately, I couldn't find that journey ID
+        in our train database. Please check your journey ID
+        and enter it again.
+
+  utter_lost_item_submitted:
+    - text: |
+        Your lost-property request has been successfully submitted!
+
+        Journey details:
+        {lost_journey_details}
+
+        Lost item:
+        {lost_item}
+
+        We will look for your item on the train associated with this journey.
+
+        We will get back to you within three business days.
+
+        Thank you for contacting DeutscheBot!
+
+  utter_lost_item_database_error:
+    - text: >
+        Unfortunately, I couldn't access the train database.
+        Please try again later.
+
+  utter_ask_cities_confirmed:
+    - text: >
+        I understood your journey as travelling from
+        {origin} to {destination}.
+        Are these cities correct?
+
+  utter_invalid_cities:
+    - text: >
+        I couldn't recognise one or both of those cities.
+        Please enter your origin and destination again.
+
+actions:
+  - action_search_trains
+  - action_select_train
+  - action_confirm_booking
+  - validate_lost_train_id
+  - action_submit_lost_item
+  - action_validate_cities

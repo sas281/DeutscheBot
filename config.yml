@@ -1,0 +1,21 @@
+recipe: default.v1
+
+language: en
+
+pipeline:
+  - name: SearchReadyLLMCommandGenerator
+    llm:
+      model_group: openai_llm
+    flow_retrieval:
+      active: false
+
+policies:
+  - name: FlowPolicy
+  - name: EnterpriseSearchPolicy
+    embeddings:
+      model_group: openai_embeddings
+    vector_store:
+      type: faiss
+      source: "./docs"
+
+assistant_id: 20261005-144440-tough-slide

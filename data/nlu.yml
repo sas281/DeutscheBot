@@ -1,0 +1,109 @@
+
+version: "3.1"
+
+slots:
+  travel_date:
+    type: text
+    mappings:
+      - type: from_llm
+
+  earliest_departure:
+    type: categorical
+    values:
+      - "06:00"
+      - "07:00"
+      - "08:00"
+      - "09:00"
+      - "10:00"
+      - "11:00"
+      - "12:00"
+
+  latest_arrival:
+    type: categorical
+    values:
+      - "09:00"
+      - "10:00"
+      - "11:00"
+      - "12:00"
+      - "13:00"
+      - "14:00"
+      - "15:00"
+      - "16:00"
+      - "17:00"
+      - "18:00"
+      - "19:00"
+      - "20:00"
+      - "21:00"
+      - "22:00"
+
+  max_connections:
+    type: categorical
+    values:
+      - "0"
+      - "1"
+      - "2"
+      - "3"
+
+  origin:
+    type: categorical
+    values:
+      - "Berlin"
+      - "Hamburg"
+      - "Munich"
+      - "Frankfurt"
+      - "Cologne"
+
+  destination:
+    type: categorical
+    values:
+      - "Berlin"
+      - "Hamburg"
+      - "Munich"
+      - "Frankfurt"
+      - "Cologne"
+
+  confirmed:
+    type: bool
+    mappings:
+      - type: from_llm
+
+responses:
+  utter_welcome:
+    - text: "Willkommen! I'm DeutscheBot, your cheerful train-search assistant!"
+
+  utter_ask_origin:
+    - text: "What is your origin city?"
+
+  utter_ask_destination:
+    - text: "What is your destination city?"
+
+  utter_ask_travel_date:
+    - text: "On which date would you like to travel? Please enter a date such as 2026-11-15."
+
+  utter_ask_earliest_departure:
+    - text: "What is the earliest departure time?"
+
+  utter_ask_latest_arrival:
+    - text: "What is the latest arrival time?"
+
+  utter_ask_max_connections:
+    - text: "What is the maximum number of connections?"
+
+  utter_ask_confirmed:
+    - text: "Just to confirm: you want a train from {origin} to {destination} on {travel_date}, leaving no earlier than {earliest_departure} and arriving no later than {latest_arrival}, with no more than {max_connections} connections. Is that correct?"
+
+  utter_searching:
+    - text: "Choo choo! I'm searching my simulated Deutsche Bahn database..."
+
+  utter_search_complete:
+    - text: |
+        🎉 Search complete!
+
+        I searched for a train using these parameters:
+
+        🚉 Origin: {origin}
+        🏁 Destination: {destination}
+        📅 Travel date: {travel_date}
+        🕐 Earliest departure: {earliest_departure}
+        🕐 Latest arrival: {latest_arrival}
+        🔄 Maximum connections: {max_connections}

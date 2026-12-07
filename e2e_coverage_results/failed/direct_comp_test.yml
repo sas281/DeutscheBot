@@ -1,0 +1,25 @@
+test_cases:
+- test_case: direct_route_berlin_munich
+  steps:
+  - user: "I want a direct train from Berlin to Munich on 2027-1-4, leaving no earlier than 8am and arriving no later than 10pm."
+    assertions:
+    - slot_was_set:
+      - {name: origin, value: Berlin}
+      - {name: destination, value: Munich}
+      - {name: travel_date, value: 2027-1-4}
+      - {name: earliest_departure, value: 8am}
+      - {name: latest_arrival, value: 10pm}
+  - user: "yes"
+    assertions:
+    - bot_uttered:
+        utter_name: utter_searching
+    - bot_uttered:
+        utter_name: utter_searching
+
+- test_case: compensation
+  steps:
+  - user: "How can I get compensation for a missed train?"
+    assertions:
+    - generative_response_is_grounded:
+        threshold: 0.4
+        ground_truth: "You have the following options for asserting your claims: Digitally in your customer account on bahn.de or in the DB Navigator app. To do this, the ticket for the journey for which you wish to submit your claim must have been purchased via this customer account or be stored in the customer account. The ticket on file can also be a BahnCard 100 or another season ticket. To submit your passenger rights claim in your customer account for single tickets: Go to the 'My journeys' tab (bahn.de) or the 'Travel' menu item (DB Navigator). If you are not yet logged in, do so. Select your 'Past journeys'. You will find your booked tickets there. Select the relevant journey for which you want to submit the application. Scroll down in the journey details and click on 'Apply for compensation' (bahn.de) or click on the 'Further actions' button (DB Navigator) and then 'Apply for compensation'. Click on the 'Apply now' button to start the application. Follow the next steps. To submit your passenger rights claim in your customer account for your BahnCard 100 or season ticket: For a BahnCard 100, first select the 'BahnCard' section in your customer account. Click on 'Options' for the BahnCard for which you are applying and select 'Apply for compensation'. Then click on 'Request compensation' in the 'Passenger rights' tab and follow the next steps. If you have a season ticket, go to the menu item 'Season tickets & season tickets' in your customer account. Select the corresponding season ticket for which you would like to submit a passenger rights claim. Click on 'Apply for compensation' in the 'Passenger rights' section. Digitally via the order search. What you need: The order number of the digitally booked ticket (12 digits). The last name of the person who travelled. You will find the order number: In the confirmation text you received after booking. In the confirmation e-mail you received after booking. Below the barcode on your ticket (PDF or printout). After you have entered this data: Go to the 'Passenger rights' section and click on 'Submit compensation request'. Follow the instructions. Please note: You can call up your ticket anonymously via the order search if you wish. If you initially booked the ticket for which you want to submit a compensation claim via your customer account, please log in*. You will receive a corresponding notification. After logging in, you can apply for compensation as standard by clicking on the corresponding order in the list of trips in your customer account. Many of the required details will already have been entered. *only applicable for private customers* With the Passenger Rights Claim Form: Alternatively, you can also apply for compensation using the Passenger Rights Claim Form. You can obtain the form from the service staff on the train, at the DB Information counter or at the DB Travel Centre. You can download the form as a PDF (see below). Complete the form step by step. The form helps you to provide all the data required for processing and thus enables your application to be processed quickly. Please enclose any supporting documents. We need your ticket or a copy of your ticket to process your application. If your ticket does not have a price printed on it, please also enclose proof of cost (exception: BahnCard 100). When everything is complete, send the form and supporting documents by post to the following address: DB Fernverkehr AG Servicecenter Fahrgastrechte 60647 Frankfurt am Main Germany Alternatively, you can also hand in the documents at a DB Travel Centre or your point of sale."

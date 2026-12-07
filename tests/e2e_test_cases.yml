@@ -1,0 +1,930 @@
+test_cases:
+  - test_case: 91a8cb2e-42dc-444e-8220-86f56ca108c2
+    steps:
+      - user: "/session_start"
+        assertions:
+          - flow_started: "pattern_session_start"
+          - flow_completed:
+                flow_id: "pattern_session_start"
+          - action_executed: "action_listen"
+      - user: "hello there"
+        assertions:
+          - flow_started: "pattern_search"
+          - action_executed: "action_trigger_search"
+          - action_executed: "action_send_text"
+          - bot_uttered:
+              text_matches: "Hello! How can I help you today?"
+          - flow_completed:
+                flow_id: "pattern_search"
+          - flow_started: "pattern_completed"
+          - slot_was_set:
+              - name: "continue_conversation"
+                value: null
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_conversation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_conversation"
+          - action_executed: "action_listen"
+      - user: "book me a train from brelin to munch"
+        assertions:
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_completed:
+                flow_id: "pattern_completed"
+          - slot_was_set:
+              - name: "destination"
+                value: "munch"
+          - slot_was_set:
+              - name: "origin"
+                value: "brelin"
+          - flow_started: "search_trains"
+          - action_executed: "utter_welcome"
+          - bot_uttered:
+              utter_name: "utter_welcome"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_travel_date"
+          - bot_uttered:
+              utter_name: "utter_ask_travel_date"
+          - action_executed: "action_listen"
+      - user: "what is my origin city"
+        assertions:
+          - flow_started: "pattern_search"
+          - action_executed: "action_trigger_search"
+          - action_executed: "action_send_text"
+          - bot_uttered:
+              text_matches: "Your origin city is brelin (as provided in the conversation variables)."
+          - flow_completed:
+                flow_id: "pattern_search"
+          - flow_started: "pattern_continue_interrupted"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_interrupted_flow_confirmation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_interrupted_flow_confirmation"
+          - action_executed: "action_listen"
+      - user: "what is my origin city"
+        assertions:
+          - flow_started: "pattern_search"
+          - action_executed: "action_trigger_search"
+          - action_executed: "action_send_text"
+          - bot_uttered:
+              text_matches: "Your origin city is brelin (as provided in the conversation variables)."
+          - flow_completed:
+                flow_id: "pattern_search"
+          - flow_started: "pattern_continue_interrupted"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_interrupted_flow_confirmation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_interrupted_flow_confirmation"
+          - action_executed: "action_listen"
+      - user: "that doesn't look right"
+        assertions:
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: false
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - action_executed: "action_cancel_interrupted_flows"
+          - flow_cancelled:
+                flow_id: "search_trains"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_started: "pattern_cancel_flow"
+          - action_executed: "action_cancel_flow"
+          - action_executed: "utter_flow_cancelled_rasa"
+          - bot_uttered:
+              utter_name: "utter_flow_cancelled_rasa"
+          - flow_completed:
+                flow_id: "pattern_cancel_flow"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_completed:
+                flow_id: "pattern_continue_interrupted"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_completed:
+                flow_id: "pattern_continue_interrupted"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - slot_was_set:
+              - name: "origin"
+                value: null
+          - slot_was_set:
+              - name: "destination"
+                value: null
+          - slot_was_set:
+              - name: "travel_date"
+                value: null
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: null
+          - slot_was_set:
+              - name: "latest_arrival"
+                value: null
+          - slot_was_set:
+              - name: "max_connections"
+                value: null
+          - slot_was_set:
+              - name: "confirmed"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: null
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "selection_valid"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "origin"
+                value: null
+          - slot_was_set:
+              - name: "destination"
+                value: null
+          - slot_was_set:
+              - name: "travel_date"
+                value: null
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: null
+          - slot_was_set:
+              - name: "latest_arrival"
+                value: null
+          - slot_was_set:
+              - name: "max_connections"
+                value: null
+          - slot_was_set:
+              - name: "confirmed"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: null
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "selection_valid"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - slot_was_set:
+              - name: "origin"
+                value: null
+          - slot_was_set:
+              - name: "destination"
+                value: null
+          - slot_was_set:
+              - name: "travel_date"
+                value: null
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: null
+          - slot_was_set:
+              - name: "latest_arrival"
+                value: null
+          - slot_was_set:
+              - name: "max_connections"
+                value: null
+          - slot_was_set:
+              - name: "confirmed"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: null
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "selection_valid"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - flow_completed:
+                flow_id: "search_trains"
+          - flow_started: "pattern_completed"
+          - slot_was_set:
+              - name: "continue_conversation"
+                value: null
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_conversation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_conversation"
+          - action_executed: "action_listen"
+      - user: "book me a train from berlin to munich"
+        assertions:
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_completed:
+                flow_id: "pattern_completed"
+          - slot_was_set:
+              - name: "destination"
+                value: "munich"
+          - slot_was_set:
+              - name: "origin"
+                value: "berlin"
+          - flow_started: "search_trains"
+          - action_executed: "utter_welcome"
+          - bot_uttered:
+              utter_name: "utter_welcome"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_travel_date"
+          - bot_uttered:
+              utter_name: "utter_ask_travel_date"
+          - action_executed: "action_listen"
+      - user: "actually make it from cologne to frankfurt"
+        assertions:
+          - flow_started: "pattern_correction"
+          - action_executed: "action_correct_flow_slot"
+          - slot_was_set:
+              - name: "origin"
+                value: "cologne"
+          - slot_was_set:
+              - name: "destination"
+                value: "frankfurt"
+          - action_executed: "utter_corrected_previous_input"
+          - bot_uttered:
+              utter_name: "utter_corrected_previous_input"
+          - flow_completed:
+                flow_id: "pattern_correction"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_travel_date"
+          - bot_uttered:
+              utter_name: "utter_ask_travel_date"
+          - action_executed: "action_listen"
+      - user: "what is the origin city"
+        assertions:
+          - flow_started: "pattern_search"
+          - action_executed: "action_trigger_search"
+          - action_executed: "action_send_text"
+          - bot_uttered:
+              text_matches: "Your origin city is cologne (as updated in the conversation variables)."
+          - flow_completed:
+                flow_id: "pattern_search"
+          - flow_started: "pattern_continue_interrupted"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_interrupted_flow_confirmation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_interrupted_flow_confirmation"
+          - action_executed: "action_listen"
+      - user: "what is the destination city"
+        assertions:
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: "search_trains"
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: true
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - action_executed: "action_continue_interrupted_flow"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_completed:
+                flow_id: "pattern_continue_interrupted"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_travel_date"
+          - bot_uttered:
+              utter_name: "utter_ask_travel_date"
+          - action_executed: "action_listen"
+      - user: "what is the destination city"
+        assertions:
+          - flow_started: "pattern_search"
+          - action_executed: "action_trigger_search"
+          - action_executed: "action_send_text"
+          - bot_uttered:
+              text_matches: "Your destination city is frankfurt (as shown in the conversation variables). Would you like to continue with searching trains?"
+          - flow_completed:
+                flow_id: "pattern_search"
+          - flow_started: "pattern_continue_interrupted"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_interrupted_flow_confirmation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_interrupted_flow_confirmation"
+          - action_executed: "action_listen"
+      - user: "yes please"
+        assertions:
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: true
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - action_executed: "action_continue_interrupted_flow"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_completed:
+                flow_id: "pattern_continue_interrupted"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_travel_date"
+          - bot_uttered:
+              utter_name: "utter_ask_travel_date"
+          - action_executed: "action_listen"
+      - user: "2026-11-5"
+        assertions:
+          - slot_was_set:
+              - name: "travel_date"
+                value: "2026-11-5"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_earliest_departure"
+          - bot_uttered:
+              utter_name: "utter_ask_earliest_departure"
+          - action_executed: "action_listen"
+      - user: "8am"
+        assertions:
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: "8am"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_latest_arrival"
+          - bot_uttered:
+              utter_name: "utter_ask_latest_arrival"
+          - action_executed: "action_listen"
+      - user: "actually earliest departure is 9am"
+        assertions:
+          - flow_started: "pattern_correction"
+          - action_executed: "action_correct_flow_slot"
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: "9am"
+          - action_executed: "utter_corrected_previous_input"
+          - bot_uttered:
+              utter_name: "utter_corrected_previous_input"
+          - flow_completed:
+                flow_id: "pattern_correction"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_latest_arrival"
+          - bot_uttered:
+              utter_name: "utter_ask_latest_arrival"
+          - action_executed: "action_listen"
+      - user: "10pm"
+        assertions:
+          - slot_was_set:
+              - name: "latest_arrival"
+                value: "10pm"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_max_connections"
+          - bot_uttered:
+              utter_name: "utter_ask_max_connections"
+          - action_executed: "action_listen"
+      - user: "1"
+        assertions:
+          - slot_was_set:
+              - name: "max_connections"
+                value: "1"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_confirmed"
+          - bot_uttered:
+              utter_name: "utter_ask_confirmed"
+          - action_executed: "action_listen"
+      - user: "yes"
+        assertions:
+          - slot_was_set:
+              - name: "confirmed"
+                value: true
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: null
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: null
+          - action_executed: "utter_searching"
+          - bot_uttered:
+              utter_name: "utter_searching"
+          - action_executed: "action_search_trains"
+          - bot_uttered:
+              text_matches: "Found the following trains! (5 matches)"
+          - bot_uttered:
+              text_matches: "Journey ID: 9037
+          Date: 2026-11-05
+          Route: Cologne -> Frankfurt
+          Departure: 09:50
+          Arrival: 11:45
+          Connections: 1
+          Duration: 1h 55m
+          
+          Journey ID: 21946
+          Date: 2026-11-05
+          Route: Cologne -> Frankfurt
+          Departure: 10:55
+          Arrival: 12:05
+          Connections: 0
+          Duration: 1h 10m
+          
+          Journey ID: 36200
+          Date: 2026-11-05
+          Route: Cologne -> Frankfurt
+          Departure: 12:05
+          Arrival: 13:13
+          Connections: 0
+          Duration: 1h 8m
+          
+          Journey ID: 55294
+          Date: 2026-11-05
+          Route: Cologne -> Frankfurt
+          Departure: 12:25
+          Arrival: 14:22
+          Connections: 1
+          Duration: 1h 57m
+          
+          Journey ID: 73269
+          Date: 2026-11-05
+          Route: Cologne -> Frankfurt
+          Departure: 12:35
+          Arrival: 14:18
+          Connections: 1
+          Duration: 1h 43m"
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: true
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: "9037,21946,36200,55294,73269"
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "selection_valid"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_selected_train_id"
+          - bot_uttered:
+              utter_name: "utter_ask_selected_train_id"
+          - action_executed: "action_listen"
+      - user: "73269"
+        assertions:
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: "73269"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - action_executed: "action_select_train"
+          - bot_uttered:
+              text_matches: "You've selected this train:
+          
+          Journey ID: 73269
+          Date: 2026-11-05
+          Route: Cologne -> Frankfurt
+          Departure: 12:35
+          Arrival: 14:18
+          Connections: 1
+          Duration: 1h 43m"
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: "73269"
+          - slot_was_set:
+              - name: "selection_valid"
+                value: true
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_booking_confirmed"
+          - bot_uttered:
+              utter_name: "utter_ask_booking_confirmed"
+          - action_executed: "action_listen"
+      - user: "yes"
+        assertions:
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: true
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - action_executed: "action_confirm_booking"
+          - bot_uttered:
+              text_matches: "Booking confirmed! 🎉
+          
+          Your simulated train booking is confirmed:
+          
+          Journey ID: 73269
+          Date: 2026-11-05
+          Route: Cologne -> Frankfurt
+          Departure: 12:35
+          Arrival: 14:18
+          Connections: 1
+          Duration: 1h 43m
+          
+          No booking has been saved."
+          - bot_uttered:
+              text_matches: "Weather in Frankfurt on 2026-11-05: mainly clear to cloudy skies. Expected temperature: 3.5°C to 11.0°C. Maximum precipitation probability: 0%.
+          Travel tip: Make sure to bring a warm coat and a scarf."
+          - slot_was_set:
+              - name: "origin"
+                value: null
+          - slot_was_set:
+              - name: "destination"
+                value: null
+          - slot_was_set:
+              - name: "travel_date"
+                value: null
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: null
+          - slot_was_set:
+              - name: "latest_arrival"
+                value: null
+          - slot_was_set:
+              - name: "max_connections"
+                value: null
+          - slot_was_set:
+              - name: "confirmed"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: null
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "selection_valid"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_origin"
+          - bot_uttered:
+              utter_name: "utter_ask_origin"
+          - action_executed: "action_listen"
+      - user: "how can i get a refund for a missed train?"
+        assertions:
+          - flow_started: "pattern_search"
+          - action_executed: "action_trigger_search"
+          - action_executed: "action_send_text"
+          - bot_uttered:
+              text_matches: "If you missed your train, fill in the Passenger Rights Claim Form with your journey details and include supporting documents (tickets, receipts, reservation invoices) and send everything to:
+          
+          DB Fernverkehr AG
+          Servicecenter Fahrgastrechte
+          60647 Frankfurt am Main
+          Germany
+          
+          Alternatively, hand in the documents at a DB Travel Centre or your original point of sale. If a reservation you paid for could not be used due to delay/cancellation, you are entitled to a refund of the reservation fee (you can also start the online application via your customer account for digital tickets)."
+          - flow_completed:
+                flow_id: "pattern_search"
+          - flow_started: "pattern_continue_interrupted"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_interrupted_flow_confirmation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_interrupted_flow_confirmation"
+          - action_executed: "action_listen"
+      - user: "where can i find my passenger rights?"
+        assertions:
+          - flow_started: "pattern_search"
+          - action_executed: "action_trigger_search"
+          - action_executed: "action_send_text"
+          - bot_uttered:
+              text_matches: "You can find your passenger rights in Regulation (EU) 2021/782 (rail passengers' rights and obligations) and in the FAQ: rights apply uniformly across German and European rail operators and cover compensation for delays/cancellations of rail services (not metro/tram/bus). To submit a claim for single tickets, open your customer account on bahn.de (My journeys) or DB Navigator (Travel → Past journeys), select the journey and click “Apply for compensation.”"
+          - flow_completed:
+                flow_id: "pattern_search"
+          - flow_started: "pattern_continue_interrupted"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_interrupted_flow_confirmation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_interrupted_flow_confirmation"
+          - action_executed: "action_listen"
+      - user: "if i don't have the ticket or invoice what should i do to get compensation"
+        assertions:
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: false
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: "none"
+          - flow_started: "pattern_search"
+          - action_executed: "action_trigger_search"
+          - action_executed: "action_send_text"
+          - bot_uttered:
+              text_matches: "If you don’t have the ticket or invoice, you can still apply via the digital order search if you know the 12‑digit order number and the traveller’s last name (or log in to your customer account if the ticket was booked there). Otherwise, send the Passenger Rights Claim Form with whatever supporting information you have to DB Fernverkehr AG Servicecenter Fahrgastrechte (address given earlier) or hand in documents at a DB Travel Centre or original point of sale."
+          - flow_completed:
+                flow_id: "pattern_search"
+          - flow_started: "pattern_continue_interrupted"
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - action_executed: "action_cancel_interrupted_flows"
+          - flow_cancelled:
+                flow_id: "search_trains"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_started: "pattern_cancel_flow"
+          - action_executed: "action_cancel_flow"
+          - action_executed: "utter_flow_cancelled_rasa"
+          - bot_uttered:
+              utter_name: "utter_flow_cancelled_rasa"
+          - flow_completed:
+                flow_id: "pattern_cancel_flow"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_completed:
+                flow_id: "pattern_continue_interrupted"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_completed:
+                flow_id: "pattern_continue_interrupted"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - slot_was_set:
+              - name: "interrupted_flow_to_continue"
+                value: null
+          - slot_was_set:
+              - name: "continue_interrupted_flow_confirmation"
+                value: null
+          - flow_completed:
+                flow_id: "pattern_continue_interrupted"
+          - flow_completed:
+                flow_id: "pattern_collect_information"
+          - slot_was_set:
+              - name: "origin"
+                value: null
+          - slot_was_set:
+              - name: "destination"
+                value: null
+          - slot_was_set:
+              - name: "travel_date"
+                value: null
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: null
+          - slot_was_set:
+              - name: "latest_arrival"
+                value: null
+          - slot_was_set:
+              - name: "max_connections"
+                value: null
+          - slot_was_set:
+              - name: "confirmed"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: null
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "selection_valid"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "origin"
+                value: null
+          - slot_was_set:
+              - name: "destination"
+                value: null
+          - slot_was_set:
+              - name: "travel_date"
+                value: null
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: null
+          - slot_was_set:
+              - name: "latest_arrival"
+                value: null
+          - slot_was_set:
+              - name: "max_connections"
+                value: null
+          - slot_was_set:
+              - name: "confirmed"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: null
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "selection_valid"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - slot_was_set:
+              - name: "origin"
+                value: null
+          - slot_was_set:
+              - name: "destination"
+                value: null
+          - slot_was_set:
+              - name: "travel_date"
+                value: null
+          - slot_was_set:
+              - name: "earliest_departure"
+                value: null
+          - slot_was_set:
+              - name: "latest_arrival"
+                value: null
+          - slot_was_set:
+              - name: "max_connections"
+                value: null
+          - slot_was_set:
+              - name: "confirmed"
+                value: null
+          - slot_was_set:
+              - name: "has_matching_trains"
+                value: null
+          - slot_was_set:
+              - name: "matching_train_ids"
+                value: null
+          - slot_was_set:
+              - name: "selected_train_id"
+                value: null
+          - slot_was_set:
+              - name: "selection_valid"
+                value: null
+          - slot_was_set:
+              - name: "booking_confirmed"
+                value: null
+          - slot_was_set:
+              - name: "search_error"
+                value: null
+          - flow_completed:
+                flow_id: "search_trains"
+          - flow_started: "pattern_completed"
+          - slot_was_set:
+              - name: "continue_conversation"
+                value: null
+          - flow_started: "pattern_collect_information"
+          - action_executed: "action_run_slot_rejections"
+          - action_executed: "utter_ask_continue_conversation"
+          - bot_uttered:
+              utter_name: "utter_ask_continue_conversation"
+          - action_executed: "action_listen"

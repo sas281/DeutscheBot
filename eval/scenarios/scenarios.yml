@@ -1,0 +1,9 @@
+scenario:
+  name: ask_about_compensation
+simulation_context:
+  persona: a curious first-time customer who has never used the app
+  goal: find out how one can get compensation for a missed train
+goals:
+  criteria:
+    - the bot explains how to get compensation in accordance with the faq document
+    - the bot's tone is warm and welcoming, not clipped or robotic
